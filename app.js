@@ -35,6 +35,8 @@ const User=require("./models/user.js");
 
 const dbUrl=process.env.ATLASDB_URL;
 
+const PORT = process.env.PORT || 8080;
+
 main().then(() => {
     console.log("working");
 }).catch(err => {
@@ -149,6 +151,6 @@ app.all( "*any" , (req,res,next) => {
 
 
 
-app.listen(8080, () => {
-    console.log("Listening 8080");
+app.listen(PORT, () => {
+    console.log(`Listening on port ${PORT}`);
 });
